@@ -1,119 +1,163 @@
 import readlinesync = require("readline-sync");
 import { colors } from './src/util/Colors';
-
+import { Produtos } from "./src/model/Produtos";
+import { Roupas } from "./src/model/Roupas";
+import { Bijouterias } from "./src/model/Bijouterias";
+import { NailSets } from "./src/model/NailSets";
 
 export function main() {
 
+let opcao: number;
 
-    let opcao: number;
+// LISTA DE PRODUTOS
+let produtos: Array<Produtos> = new Array<Produtos>();
 
+// ROUPAS
+produtos.push(new Roupas(111,1,"P",25,10,1));
+produtos.push(new Roupas(112,1,"M",30,5,2));
+produtos.push(new Roupas(113,1,"G",50,3,3));
 
-    while (true) {
+// BIJOUTERIAS
+produtos.push(new Bijouterias(221,2,"U",45,6,1));
+produtos.push(new Bijouterias(222,2,"U",20,8,2));
+produtos.push(new Bijouterias(223,2,"U",15,10,3));
 
+// NAIL SETS
+produtos.push(new NailSets(331,3,"U",50,4,1));
+produtos.push(new NailSets(332,3,"U",70,2,2));
 
-      console.log(colors.fg.magentastrong, "***************************************************************");
-        console.log(colors.fg.blackstrong, "                                                               ");
-        console.log("                      Rato Manchado Loja                       ");
-        console.log("                                                               ");
-        console.log(colors.fg.magentastrong, "***************************************************************");
-        console.log(
-            "                                                               ");
-        console.log(colors.fg.blackstrong, "                       1 - Produtos                               ");
-        console.log("                        2 - Contato                                ");
-        console.log("                        3 - FAQ                                    ");
-        console.log("                        4 - Sobre                                  ");
-        console.log("                        5 - Sair                                   ");
-        console.log("                                                               ");
-        console.log(colors.fg.magentastrong, "***************************************************************");
-        console.log("                                                               ",
-            colors.reset);
-     console.log("Entre com a opção desejada:");
-        opcao = readlinesync.questionInt("");
-   
-        if (opcao == 5){
-            console.log(colors.fg.blackstrong,
-                "\nVolte sempre!!");
-            sobre();
-            console.log(colors.reset);
-            process.exit(0);
-        }
-       
-        switch (opcao) {
-            case 1:
-                let opcaoProduto: number;
-                console.log(colors.fg.blackstrong,
-                    "\nProdutos:\n");
-                console.log("1 - Roupas (moda sustentável) \n2 - Bijuterias artesanais \n3 - Nail sets \n", colors.reset);
-                    opcaoProduto = readlinesync.questionInt()
+while(true){
 
-                    switch(opcaoProduto) {
-                        case 1:
-                            console.log("\nCamiseta estampa Frutiger Metro - R$25,00 \nCalça jeans cintura baixa - R$30,00 \nCasaco inspo. Vivienne Westwood - R$50,00")
+console.log(colors.fg.magentastrong,"***************************************************************");
+console.log("                      Rato Manchado Loja");
+console.log("***************************************************************");
+console.log("1 - Produtos");
+console.log("2 - Contato");
+console.log("3 - FAQ");
+console.log("4 - Sobre");
+console.log("5 - Sair");
+console.log("***************************************************************");
+console.log(colors.reset);
 
-                            break;
-                        case 2:
-                            console.log("\nColares - R$45,00 \nPulseiras - R$20.00 \nBrincos - R$15,00")
+opcao = readlinesync.questionInt("Escolha uma opçao: ");
 
-                            break;
-                        case 3:
-                            console.log("\nNail set simples - R$50,00 \nNail set decoração 3d - R$70,00\n")
-
-                            break;
-
-                    }
-
-
-                    keyPress()
-                break;
-            case 2:
-                console.log(colors.fg.blackstrong,
-                    "\nContato\n\n", colors.reset);
-
-
-                    keyPress()
-                break;
-            case 3:
-                console.log(colors.fg.blackstrong,
-                    "\n\nFAQ\n\n", colors.reset);
-
-
-                    keyPress()
-                break;
-            case 4:
-                console.log(colors.fg.blackstrong,
-                    "\n\nSobre:\n\n", colors.reset);
-                console.log("A Loja Rato Manchado nasceu em 2026 com o objetivo de juntar todos os meus produtos em um único lugar. \nCom carinho, por @ratomanchado.")
-
-
-                    keyPress()
-                break;
-            default:
-                console.log(colors.fg.redstrong,
-                    "\nOpção Inválida!", colors.reset);
-
-
-                keyPress()
-                break;
-        }
-    }
+if(opcao == 5){
+console.log("\nVolte sempre!");
+sobre();
+process.exit(0);
 }
-   
-    export function sobre(): void {
-    console.log("\n******************************************************************");
-    console.log("Projeto desenvolvido por: Kayane (Kay Ira) do Val Lima dos Santos ");
-    console.log("Aluno da Generation Brasil - kayanedvlsantos@gmail.com");
-    console.log("https://github.com/kayanedvlsantos-create");
-    console.log("*******************************************************************");
 
+switch(opcao){
 
+case 1:
 
+let categoria: number;
+
+console.log("\nCategorias de Produtos");
+console.log("1 - Roupas");
+console.log("2 - Bijouterias");
+console.log("3 - Nail Sets");
+
+categoria = readlinesync.questionInt("\nEscolha uma categoria: ");
+
+console.log("\nPRODUTOS DISPONÍVEIS\n");
+
+for(let produto of produtos){
+
+if(produto.tipo === categoria){
+produto.visualizar();
+}
 
 }
 
+let idProduto = readlinesync.questionInt("\nDigite o ID do produto para visualizar ou 0 para voltar: ");
+
+if(idProduto != 0){
+
+let produtoSelecionado = produtos.find(p => p.id === idProduto);
+
+if(produtoSelecionado != null){
+
+console.log("\nDETALHES DO PRODUTO\n");
+
+produtoSelecionado.visualizar();
+
+console.log("\n1 - Comprar");
+console.log("2 - Voltar");
+
+let opcaoCompra = readlinesync.questionInt("\nEscolha uma opção: ");
+
+if(opcaoCompra == 1){
+
+let quantidade = readlinesync.questionInt("\nQuantidade: ");
+
+if(produtoSelecionado.comprar(quantidade)){
+console.log("\nCompra realizada com sucesso!");
+}
+
+}
+
+}else{
+
+console.log("\nProduto não encontrado!");
+
+}
+
+}
+
+keyPress();
+break;
+
+case 2:
+
+console.log("\nContato\n");
+console.log("E-mail: irasbrecho@gmail.com");
+console.log("Instagram: @ratomanchado");
+
+keyPress();
+break;
+
+case 3:
+
+console.log("\nFAQ\n");
+console.log("Perguntas frequentes em breve.");
+
+keyPress();
+break;
+
+case 4:
+
+console.log("\nSobre\n");
+console.log("A Loja Rato Manchado nasceu em 2026 com o objetivo de juntar todos os meus produtos em um único lugar.");
+console.log("Com carinho, por @ratomanchado.");
+
+keyPress();
+break;
+
+default:
+console.log("\nOpção inválida!");
+keyPress();
+
+}
+
+}
+}
+
+export function sobre(): void {
+
+console.log("\n******************************************************************");
+console.log("Projeto desenvolvido por: Kayane (Kay Ira) do Val Lima dos Santos");
+console.log("Aluno da Generation Brasil");
+console.log("https://github.com/kayanedvlsantos-create");
+console.log("*******************************************************************");
+
+}
 
 function keyPress(): void {
-    console.log(colors.reset, "");
-    console.log("\nPressione a tecla Enter para continuar.");
-    readlinesync.prompt();
+
+console.log("\nPressione ENTER para continuar...");
+readlinesync.prompt();
+
 }
+
 main();
