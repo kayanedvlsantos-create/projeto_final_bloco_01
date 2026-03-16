@@ -1,12 +1,5 @@
 {
-  "dependencies": {
-    "@types/node": "^25.5.0",
-    "readline-sync": "^1.4.10"
-  },
-  "devDependencies": {
-    "@types/readline-sync": "^1.4.8"
-  },
-  "name": "projeto_final_bloco_01",
+  "name": "conta_bancaria",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -16,5 +9,12 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "dependencies": {
+    "readline-sync": "^1.4.10"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.5",
+    "@types/readline-sync": "^1.4.8"
+  }
 }
