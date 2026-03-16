@@ -14,13 +14,14 @@ let produtos: Array<Produtos> = new Array<Produtos>();
 
 // ROUPAS
 produtos.push(new Roupas(111,1,"P",25,10,1));
-produtos.push(new Roupas(112,1,"M",30,5,2));
-produtos.push(new Roupas(113,1,"G",50,3,3));
+produtos.push(new Roupas(112,1,"M",35,5,2));
+produtos.push(new Roupas(113,1,"G",30,3,3));
+produtos.push(new Roupas(114,1,"GG",20,4,4));
 
 // BIJOUTERIAS
-produtos.push(new Bijouterias(221,2,"U",45,6,1));
-produtos.push(new Bijouterias(222,2,"U",20,8,2));
-produtos.push(new Bijouterias(223,2,"U",15,10,3));
+produtos.push(new Bijouterias(221,2,"U",30,6,1));
+produtos.push(new Bijouterias(222,2,"U",25,8,2));
+produtos.push(new Bijouterias(223,2,"U",10,10,3));
 
 // NAIL SETS
 produtos.push(new NailSets(331,3,"U",50,4,1));
@@ -39,7 +40,7 @@ console.log("5 - Sair");
 console.log("***************************************************************");
 console.log(colors.reset);
 
-opcao = readlinesync.questionInt("Escolha uma opçao: ");
+opcao = readlinesync.questionInt("Escolha uma opcao: ");
 
 if(opcao == 5){
 console.log("\nVolte sempre!");

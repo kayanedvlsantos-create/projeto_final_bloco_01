@@ -9,30 +9,17 @@ export class NailSets extends Produtos {
         this._estilo = estilo;
     }
 
-    public get estilo() {
-        return this._estilo;
-    }
-
-    public set estilo(estilo: number) {
-        this._estilo = estilo;
-    }
-
     public visualizar(): void {
 
-        let estilo: string = "";
+        let estilo = "";
 
         switch (this._estilo) {
-            case 1:
-                estilo = "Simples";
-                break;
-            case 2:
-                estilo = "Decoração 3D";
-                break;
-            default:
-                estilo = "Estilo não definido!";
+            case 1: estilo = "Simples"; break;
+            case 2: estilo = "Decoração 3D"; break;
         }
 
         super.visualizar();
         console.log("Estilo do Nail Set: " + estilo);
     }
+
 }
